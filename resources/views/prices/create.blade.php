@@ -41,6 +41,15 @@
                         </select>
                     </label>
                     <label class="form-field">
+                        <span>Goods category <b>*</b></span>
+                        <select name="goods_category" required>
+                            <option value="">Choose category</option>
+                            @foreach (['Dry Goods', 'Wet Goods'] as $goodsCategory)
+                                <option value="{{ $goodsCategory }}" @selected(old('goods_category') === $goodsCategory)>{{ $goodsCategory }}</option>
+                            @endforeach
+                        </select>
+                    </label>
+                    <label class="form-field">
                         <span>Market level <b>*</b></span>
                         <select name="market_type" required>
                             <option value="">Choose level</option>

@@ -8,6 +8,7 @@ class PriceObservation extends Model
 {
     protected $fillable = [
         'commodity',
+        'goods_category',
         'market_type',
         'market_name',
         'city',

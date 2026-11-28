@@ -101,6 +101,30 @@ h1 { margin-bottom: 6px; color: #22312a; font-size: clamp(24px, 2.4vw, 30px); fo
 .stat-foot-label { color: #a0a8a2; font-size: 8px; }
 .status-positive { display: inline-flex; align-items: center; gap: 5px; color: #4d8259; font-size: 9px; font-weight: 550; }
 .status-positive > span { width: 5px; height: 5px; border-radius: 50%; background: #62af71; }
+.goods-highlights { margin-bottom: 15px; }
+.goods-highlights-heading { margin-bottom: 9px; }
+.goods-highlights-heading .panel-kicker { margin-bottom: 4px; }
+.goods-highlights-heading h2 { margin: 0; color: #2b3931; font-size: 14px; font-weight: 640; letter-spacing: -.25px; }
+.goods-highlight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.goods-highlight { display: grid; min-width: 0; gap: 13px; padding: 14px 16px 12px; border: 1px solid #e9ede8; border-radius: 9px; background: #fff; box-shadow: 0 2px 6px rgb(33 52 38 / 2%); transition: border-color .16s ease, transform .16s ease; }
+.goods-highlight:hover { transform: translateY(-1px); }
+.goods-highlight-dry { border-top: 3px solid #d5a85b; }
+.goods-highlight-wet { border-top: 3px solid #66a47b; }
+.goods-highlight-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.goods-highlight-category { color: #46564a; font-size: 11px; font-weight: 700; }
+.goods-highlight-stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 7px; color: #89938b; font-size: 9px; }
+.goods-highlight-stats strong { color: #536258; font-weight: 650; }
+.goods-highlight-arrow { color: #92a096; font-size: 14px; }
+.goods-highlight-latest { display: grid; gap: 5px; padding-top: 10px; border-top: 1px solid #eff1ee; }
+.goods-highlight-label { color: #9aa39c; font-size: 7px; font-weight: 700; letter-spacing: .75px; }
+.goods-highlight-price-row { display: flex; min-width: 0; align-items: baseline; justify-content: space-between; gap: 8px; }
+.goods-highlight-price-row > strong { overflow: hidden; color: #455349; font-size: 10px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.goods-highlight-price-row > span { color: #426c4d; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.goods-highlight-price-row small { color: #8d978f; font-size: 8px; font-weight: 500; }
+.goods-highlight-market { overflow: hidden; color: #909a92; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.goods-highlight-empty { padding-top: 10px; border-top: 1px solid #eff1ee; color: #909a92; font-size: 9px; }
+.goods-highlight-link { display: flex; justify-content: space-between; padding-top: 9px; border-top: 1px solid #eff1ee; color: #527d5c; font-size: 9px; font-weight: 600; }
+.goods-highlight-link span { font-size: 13px; line-height: 9px; }
 .content-grid { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(280px, .92fr); gap: 15px; margin-bottom: 15px; }
 .panel { min-width: 0; border: 1px solid #e9ede8; border-radius: 9px; background: #fff; box-shadow: 0 2px 7px rgb(33 52 38 / 2%); }
 .trend-panel, .alerts-panel, .regions-panel { padding: 17px 18px 15px; }
@@ -204,6 +228,8 @@ h1 { margin-bottom: 6px; color: #22312a; font-size: clamp(24px, 2.4vw, 30px); fo
 .register-table th { height: 36px; }
 .register-table td { height: 61px; }
 .market-type-pill { display: inline-flex; padding: 4px 6px; border: 1px solid #edf0ec; border-radius: 4px; color: #78867b; background: #fafbf9; font-size: 8px; white-space: nowrap; }
+.goods-type-dry { border-color: #ecdfbf; color: #8d6a2d; background: #fffbf0; }
+.goods-type-wet { border-color: #d7e9d8; color: #42774f; background: #f0f7ef; }
 .date-cell { color: #718076; font-size: 9px; white-space: nowrap; }
 .pagination-wrap { padding: 13px 15px; border-top: 1px solid #eff1ee; }
 .pagination-wrap nav > div:first-child { display: none; }
@@ -303,6 +329,8 @@ h1 { margin-bottom: 6px; color: #22312a; font-size: clamp(24px, 2.4vw, 30px); fo
     .stat-value { font-size: 25px; }
     .stat-value-target { font-size: 24px; }
     .stat-foot { align-items: flex-start; flex-direction: column; gap: 3px; margin-top: 5px; font-size: 8px; }
+    .goods-highlight-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+    .goods-highlight { gap: 10px; padding: 12px; }
     .content-grid, .lower-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
     .trend-panel, .alerts-panel, .regions-panel { padding: 14px 13px; }
     .chart-area { height: 124px; }

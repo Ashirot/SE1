@@ -16,6 +16,7 @@ class PriceController extends Controller
     {
         $filters = $request->validate([
             'commodity' => ['nullable', 'string', 'max:120'],
+            'goods_category' => ['nullable', 'in:Dry Goods,Wet Goods'],
             'region' => ['nullable', 'string', 'max:120'],
             'market_type' => ['nullable', 'in:Farmgate,Wholesale,Retail'],
             'search' => ['nullable', 'string', 'max:120'],
@@ -23,6 +24,7 @@ class PriceController extends Controller
 
         $prices = PriceObservation::query()
             ->when($filters['commodity'] ?? null, fn ($query, $value) => $query->where('commodity', $value))
+            ->when($filters['goods_category'] ?? null, fn ($query, $value) => $query->where('goods_category', $value))
             ->when($filters['region'] ?? null, fn ($query, $value) => $query->where('region', $value))
             ->when($filters['market_type'] ?? null, fn ($query, $value) => $query->where('market_type', $value))
             ->when($filters['search'] ?? null, function ($query, $value): void {
@@ -54,6 +56,7 @@ class PriceController extends Controller
     {
         $validated = $request->validate([
             'commodity' => ['required', 'string', 'max:120'],
+            'goods_category' => ['required', 'in:Dry Goods,Wet Goods'],
             'market_type' => ['required', 'in:Farmgate,Wholesale,Retail'],
             'market_name' => ['required', 'string', 'max:160'],
             'city' => ['required', 'string', 'max:120'],
@@ -90,6 +93,7 @@ class PriceController extends Controller
             fputcsv($handle, [
                 'Observed on',
                 'Commodity',
+                'Goods category',
                 'Market type',
                 'Market',
                 'City',
@@ -109,6 +113,7 @@ class PriceController extends Controller
                         fputcsv($handle, [
                             $price->observed_on->toDateString(),
                             $this->safeCsvText($price->commodity),
+                            $this->safeCsvText($price->goods_category ?? 'Unclassified'),
                             $this->safeCsvText($price->market_type),
                             $this->safeCsvText($price->market_name),
                             $this->safeCsvText($price->city),
