@@ -21,6 +21,31 @@ class DashboardController extends Controller
                 ->count(),
         ];
 
+        $goodsCategories = ['Dry Goods', 'Wet Goods'];
+        $goodsCategoryCounts = PriceObservation::query()
+            ->whereIn('goods_category', $goodsCategories)
+            ->select('goods_category')
+            ->selectRaw('COUNT(*) AS observations')
+            ->selectRaw('COUNT(DISTINCT commodity) AS commodities')
+            ->groupBy('goods_category')
+            ->get()
+            ->keyBy('goods_category');
+
+        $goodsHighlights = collect($goodsCategories)->map(function (string $goodsCategory) use ($goodsCategoryCounts): array {
+            $counts = $goodsCategoryCounts->get($goodsCategory);
+
+            return [
+                'category' => $goodsCategory,
+                'observations' => (int) ($counts?->observations ?? 0),
+                'commodities' => (int) ($counts?->commodities ?? 0),
+                'latest' => PriceObservation::query()
+                    ->where('goods_category', $goodsCategory)
+                    ->latest('observed_on')
+                    ->latest('created_at')
+                    ->first(),
+            ];
+        });
+
         $latestPrices = PriceObservation::query()
             ->latest('observed_on')
             ->latest('created_at')
@@ -72,6 +97,6 @@ class DashboardController extends Controller
             return $day;
         });
 
-        return view('dashboard', compact('stats', 'latestPrices', 'alerts', 'regions', 'trend'));
+        return view('dashboard', compact('stats', 'goodsHighlights', 'latestPrices', 'alerts', 'regions', 'trend'));
     }
 }

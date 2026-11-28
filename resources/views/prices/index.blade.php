@@ -28,6 +28,7 @@
                 <input type="search" name="search" value="{{ $filters['search'] ?? '' }}" placeholder="Search market or city">
             </label>
             <label class="filter-select"><span class="sr-only">Commodity</span><select name="commodity"><option value="">All commodities</option>@foreach ($commodities as $commodity)<option value="{{ $commodity }}" @selected(($filters['commodity'] ?? '') === $commodity)>{{ $commodity }}</option>@endforeach</select></label>
+            <label class="filter-select"><span class="sr-only">Goods category</span><select name="goods_category"><option value="">All goods</option>@foreach (['Dry Goods', 'Wet Goods'] as $goodsCategory)<option value="{{ $goodsCategory }}" @selected(($filters['goods_category'] ?? '') === $goodsCategory)>{{ $goodsCategory }}</option>@endforeach</select></label>
             <label class="filter-select"><span class="sr-only">Region</span><select name="region"><option value="">All regions</option>@foreach ($regions as $region)<option value="{{ $region }}" @selected(($filters['region'] ?? '') === $region)>{{ $region }}</option>@endforeach</select></label>
             <label class="filter-select"><span class="sr-only">Market type</span><select name="market_type"><option value="">All market types</option>@foreach (['Farmgate', 'Wholesale', 'Retail'] as $marketType)<option value="{{ $marketType }}" @selected(($filters['market_type'] ?? '') === $marketType)>{{ $marketType }}</option>@endforeach</select></label>
             <button class="button button-filter" type="submit">Apply filters</button>
@@ -38,11 +39,16 @@
         <div class="register-summary"><span><strong>{{ $prices->total() }}</strong> observations</span><span>Sorted by most recent</span></div>
         <div class="table-wrap">
             <table class="data-table register-table">
-                <thead><tr><th>COMMODITY</th><th>MARKET TYPE</th><th>MARKET &amp; REGION</th><th>OBSERVED</th><th>PRICE / UNIT</th><th>SRP / MSRP</th><th>STATUS</th></tr></thead>
+                <thead><tr><th>COMMODITY</th><th>GOODS TYPE</th><th>MARKET TYPE</th><th>MARKET &amp; REGION</th><th>OBSERVED</th><th>PRICE / UNIT</th><th>SRP / MSRP</th><th>STATUS</th></tr></thead>
                 <tbody>
                     @forelse ($prices as $price)
                         <tr>
                             <td><span class="commodity-name">{{ $price->commodity }}</span></td>
+                            <td><span @class([
+                                'market-type-pill',
+                                'goods-type-dry' => $price->goods_category === 'Dry Goods',
+                                'goods-type-wet' => $price->goods_category === 'Wet Goods',
+                            ])>{{ $price->goods_category ?? 'Unclassified' }}</span></td>
                             <td><span class="market-type-pill">{{ $price->market_type }}</span></td>
                             <td><span class="market-name">{{ $price->market_name }}</span><span class="table-sub">{{ $price->city }}, {{ $price->region }}</span></td>
                             <td><span class="date-cell">{{ $price->observed_on->format('M j, Y') }}</span></td>
@@ -51,7 +57,7 @@
                             <td>@if (!$price->reference_price)<span class="status-badge status-neutral"><i></i> No reference</span>@elseif ($price->isAboveReference())<span class="status-badge status-alert"><i></i> Review</span>@else<span class="status-badge status-ok"><i></i> Within range</span>@endif</td>
                         </tr>
                     @empty
-                        <tr><td class="table-empty" colspan="7">No matching observations. Try changing the filters or capture a new price.</td></tr>
+                        <tr><td class="table-empty" colspan="8">No matching observations. Try changing the filters or capture a new price.</td></tr>
                     @endforelse
                 </tbody>
             </table>

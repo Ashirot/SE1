@@ -47,6 +47,43 @@
         </article>
     </section>
 
+    <section class="goods-highlights" aria-label="Dry and wet goods highlights">
+        <div class="goods-highlights-heading">
+            <div class="panel-kicker">CATEGORY HIGHLIGHTS</div>
+            <h2>Dry and wet goods</h2>
+        </div>
+        <div class="goods-highlight-grid">
+            @foreach ($goodsHighlights as $goodsHighlight)
+                <a class="goods-highlight {{ $goodsHighlight['category'] === 'Dry Goods' ? 'goods-highlight-dry' : 'goods-highlight-wet' }}"
+                    href="{{ route('prices.index', ['goods_category' => $goodsHighlight['category']]) }}">
+                    <div class="goods-highlight-top">
+                        <div>
+                            <span class="goods-highlight-category">{{ $goodsHighlight['category'] }}</span>
+                            <div class="goods-highlight-stats">
+                                <span><strong>{{ number_format($goodsHighlight['observations']) }}</strong> {{ $goodsHighlight['observations'] === 1 ? 'observation' : 'observations' }}</span>
+                                <span><strong>{{ number_format($goodsHighlight['commodities']) }}</strong> {{ $goodsHighlight['commodities'] === 1 ? 'commodity' : 'commodities' }}</span>
+                            </div>
+                        </div>
+                        <span class="goods-highlight-arrow" aria-hidden="true">→</span>
+                    </div>
+                    @if ($goodsHighlight['latest'])
+                        <div class="goods-highlight-latest">
+                            <span class="goods-highlight-label">LATEST OBSERVATION</span>
+                            <div class="goods-highlight-price-row">
+                                <strong>{{ $goodsHighlight['latest']->commodity }}</strong>
+                                <span>₱{{ number_format((float) $goodsHighlight['latest']->price, 2) }} <small>{{ $goodsHighlight['latest']->unit }}</small></span>
+                            </div>
+                            <span class="goods-highlight-market">{{ $goodsHighlight['latest']->market_name }} · {{ $goodsHighlight['latest']->region }} · {{ $goodsHighlight['latest']->observed_on->format('M j, Y') }}</span>
+                        </div>
+                    @else
+                        <div class="goods-highlight-empty">No observations recorded yet.</div>
+                    @endif
+                    <span class="goods-highlight-link">View {{ strtolower($goodsHighlight['category']) }} prices <span aria-hidden="true">→</span></span>
+                </a>
+            @endforeach
+        </div>
+    </section>
+
     <section class="content-grid">
         <article class="panel trend-panel">
             <div class="panel-heading">
